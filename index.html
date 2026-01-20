@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>English Janala</title>
+  </head>
+  <!-- font awesome -->
+  <script
+    src="https://kit.fontawesome.com/785a09a79f.js"
+    crossorigin="anonymous"
+  ></script>
+
+  <!-- daisy ui cdn -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/daisyui@5"
+    rel="stylesheet"
+    type="text/css"
+  />
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style>
+    .active {
+      background-color: #422ad5;
+      color: white;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+  </style>
+
+  <body>
+    <header class="w-11/12 mx-auto py-5">
+      <nav
+        id="navbar"
+        class="flex justify-between border-b-2 border-gray-300 pb-5 items-center hidden"
+      >
+        <div class="flex items-center gap-2">
+          <h1 class="font-bold text-3xl">English</h1>
+          <img src="./assets/logo.png" alt="" />
+          <h1 class="font-bold text-3xl">জানালা</h1>
+        </div>
+        <ul class="flex items-center gap-5">
+          <li
+            class="btn text-[#422AD5] border-[#422AD5] hover:bg-[#422AD5] hover:text-white font-bold"
+          >
+            <a class="flex justify-center items-center gap-2" href="#faq"
+              ><i class="fa-solid fa-circle-question"></i>FAQ</a
+            >
+          </li>
+          <li
+            class="btn group text-[#422AD5] border-[#422AD5] hover:bg-[#422AD5] hover:text-white font-bold"
+          >
+            <a class="flex justify-center items-center gap-2" href="#lesson"
+              ><i class="fa-solid fa-book-open"></i>Learn</a
+            >
+          </li>
+          <li
+            class="btn text-[#422AD5] border-[#422AD5] hover:bg-[#422AD5] hover:text-white font-bold"
+          >
+            <a
+              id="logout"
+              class="flex justify-center items-center gap-2"
+              href="#"
+              ><i class="fa-solid fa-arrow-right-from-bracket"></i>Logout</a
+            >
+          </li>
+        </ul>
+      </nav>
+    </header>
+    <div id="hero">
+      <div class="w-11/12 mx-auto">
+        <div
+          class="flex flex-col justify-center items-center lg:flex-row-reverse"
+        >
+          <img src="./assets/hero-student.png" class="rounded-lg max-w-xl" />
+          <div class="">
+            <h1 class="text-5xl font-bold">
+              <span class="text-[#00BCFF]">English</span> is Easy!!
+            </h1>
+            <p class="py-6 max-w-3/6">
+              আজ থেকেই আপনার ভাষা শেখার যাত্রা শুরু করুন। আপনি যদি নতুন হন অথবা
+              আপনার দক্ষতা বাড়াতে চান, আমাদের Interactive Lessons আপনাকে নিয়ে
+              যাবে অন্য একটি Level এ
+            </p>
+            <div class="flex flex-col gap-5">
+              <input
+                id="name"
+                type="text"
+                class="input"
+                placeholder="Enter your name"
+              />
+              <input
+                id="password"
+                type="number"
+                class="input"
+                placeholder="password"
+              />
+              <div>
+                <button id="login-btn" class="btn btn-primary">
+                  Get Started
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <main>
+      <section class="w-11/12 mx-auto" id="lesson">
+        <h1 class="text-5xl font-bold text-center">
+          <span class="text-[#00BCFF]">Let's</span> Learn Vocabularies
+        </h1>
+
+        <div id="lesson-container" class="flex justify-center py-10 gap-3">
+          <!-- <div>
+            <button
+              class="btn text-[#422AD5] border-[#422AD5] hover:bg-[#422AD5] hover:text-white font-bold"
+            >
+              <i class="fa-solid fa-book-open"></i>Lession-1
+            </button>
+          </div> -->
+        </div>
+        <section id="loader" class="text-center py-10">
+          <span class="loading loading-dots loading-xl"></span>
+        </section>
+        <div
+          id="default-container"
+          class="bg-[#F8F8F8] text-center py-25 rounded-3xl"
+        >
+          <p class="text-[#79716B] mb-3">আপনি এখনো কোন Lesson Select করেন ন</p>
+          <h2 class="text-3xl">একটি Lesson Select করুন।</h2>
+        </div>
+        <div
+          id="empty-container"
+          class="bg-[#F8F8F8] text-center py-16 mt-5 rounded-3xl hidden"
+        >
+          <img class="mx-auto" src="./assets/alert-error.png" alt="" />
+          <p class="text-[#79716B] mb-3">
+            এই Lesson এ এখনো কোন Vocabulary যুক্ত করা হয়নি।
+          </p>
+          <h2 class="text-3xl">নেক্সট Lesson এ যান</h2>
+        </div>
+
+        <div
+          id="word-container"
+          class="bg-[#F8F8F8] grid grid-cols-3 rounded-3xl p-10 mt-5 gap-5 hidden"
+        ></div>
+      </section>
+      <section class="w-11/12 mx-auto mt-50" id="faq">
+        <h1 class="text-5xl font-bold text-center mb-10">
+          <span class="text-[#00BCFF]">Frequently</span> Asked Questions
+        </h1>
+        <div class="space-y-5">
+          <div
+            class="collapse collapse-plus bg-[#F8F8F8] border border-base-300"
+          >
+            <input type="radio" name="my-accordion-3" checked="checked" />
+            <div class="collapse-title font-semibold">
+              1.How can I start learning English on this website?
+            </div>
+            <div class="collapse-content text-sm">
+              You can start learning English on this website by signing up with
+              your email, choosing your skill level, and beginning the
+              interactive lessons designed for beginners and advanced learners.
+              The platform guides you step by step with practice activities,
+              helping you improve your vocabulary, grammar, and speaking skills
+              at your own pace.
+            </div>
+          </div>
+          <div
+            class="collapse collapse-plus bg-[#F8F8F8] border border-base-300"
+          >
+            <input type="radio" name="my-accordion-3" />
+            <div class="collapse-title font-semibold">
+              2.Is this website free to use?
+            </div>
+            <div class="collapse-content text-sm">
+              Yes — this website is free to use. You can access lessons and
+              learning features without paying anything.
+            </div>
+          </div>
+          <div
+            class="collapse collapse-plus bg-[#F8F8F8] border border-base-300"
+          >
+            <input type="radio" name="my-accordion-3" />
+            <div class="collapse-title font-semibold">
+              3.Do I need to create an account?
+            </div>
+            <div class="collapse-content text-sm">
+              No — you don’t need to create an account to start learning, but
+              creating one can help you save your progress and access
+              personalized features.
+            </div>
+          </div>
+          <div
+            class="collapse collapse-plus bg-[#F8F8F8] border border-base-300"
+          >
+            <input type="radio" name="my-accordion-3" />
+            <div class="collapse-title font-semibold">
+              4. Do you offer certificates for completed courses?
+            </div>
+            <div class="collapse-content text-sm">
+              In general, whether you get a certificate for completed courses
+              depends on the website’s policy. Many English-learning platforms
+              offer certificates of completion, but they are often tied to
+              finishing all lessons and sometimes doing an assessment first —
+              and on most big sites the certificate may cost extra or require a
+              paid plan. For example, some platforms give official certificates
+              for finishing each level of an English course when you pass an
+              exam, which you can then download.
+            </div>
+          </div>
+          <div
+            class="collapse collapse-plus bg-[#F8F8F8] border border-base-300"
+          >
+            <input type="radio" name="my-accordion-3" />
+            <div class="collapse-title font-semibold">
+              5. How can I build my English vocabulary?
+            </div>
+            <div class="collapse-content text-sm">
+              You can build your English vocabulary by practicing with
+              interactive lessons, learning new words in context, reviewing them
+              regularly, and using them in speaking and writing activities
+              available on the website.
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="w-11/12 mx-auto mt-30 border-t-2 border-[#FFEBEB] py-20">
+      <div class="flex justify-between items-center">
+        <div class="space-y-5">
+          <div class="flex items-center gap-2">
+            <h1 class="font-bold text-xl">English</h1>
+            <img src="./assets/logo.png" alt="" />
+            <h1 class="font-bold text-xl">জানালা</h1>
+          </div>
+          <h4>ইংরেজি শিখুন সহজে</h4>
+          <p>Providing ED-Tech Applications since 2025</p>
+        </div>
+        <div>
+          <h5 class="font-bold">Follow Us</h5>
+          <div class="flex gap-4 mt-5">
+            <img src="./assets/fb-thumb.png" alt="" />
+            <img src="./assets/instagram-thumb.png" alt="" />
+            <img src="./assets/youtube-thumb.png" alt="" />
+            <img src="./assets/github-thumb.png" alt="" />
+          </div>
+        </div>
+      </div>
+    </footer>
+    <!-- for modal  -->
+    <dialog id="details-modal" class="modal">
+      <div class="modal-box">
+        <div id="details-container"></div>
+        <!-- <div class="modal-action">
+          <form method="dialog">
+            <button class="btn">Close</button>
+          </form>
+        </div> -->
+      </div>
+    </dialog>
+    <script src="./script/utilities.js"></script>
+    <script src="./script/script.js"></script>
+  </body>
+</html>
